@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FSM — Faculté des Sciences Meknès | Planification des Séances</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">⬡</span>
+        <div>
+          <div class="logo-title">FSM</div>
+          <div class="logo-sub">Planification</div>
+        </div>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Fermer">✕</button>
+    </div>
+    <ul class="nav-menu">
+      <li><button class="nav-item active" onclick="showView('dashboard')" data-view="dashboard">
+        <span class="nav-icon">◈</span> Tableau de bord
+      </button></li>
+      <li><button class="nav-item" onclick="showView('emploi')" data-view="emploi">
+        <span class="nav-icon">◫</span> Emploi du temps
+      </button></li>
+      <li><button class="nav-item" onclick="showView('seances')" data-view="seances">
+        <span class="nav-icon">◉</span> Séances
+      </button></li>
+      <li><button class="nav-item" onclick="showView('salles')" data-view="salles">
+        <span class="nav-icon">◧</span> Salles & Ressources
+      </button></li>
+      <li><button class="nav-item" onclick="showView('enseignants')" data-view="enseignants">
+        <span class="nav-icon">◎</span> Enseignants
+      </button></li>
+      <li><button class="nav-item" onclick="showView('matieres')" data-view="matieres">
+        <span class="nav-icon">◑</span> Matières
+      </button></li>
+      <li><button class="nav-item" onclick="showView('conflits')" data-view="conflits">
+        <span class="nav-icon">◌</span> Conflits
+      </button></li>
+      <li><button class="nav-item" onclick="showView('rapports')" data-view="rapports">
+        <span class="nav-icon">◐</span> Rapports
+      </button></li>
+    </ul>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">AD</div>
+        <div>
+          <div class="user-name">Admin FSM</div>
+          <div class="user-role">Administrateur</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+        <div class="breadcrumb" id="breadcrumb">Tableau de bord</div>
+      </div>
+      <div class="topbar-right">
+        <div class="semester-badge">S2 — 2024/2025</div>
+        <button class="btn-primary" onclick="openModal('addSeance')">+ Nouvelle séance</button>
+        <div class="notif-btn" onclick="toggleNotifications()">
+          🔔 <span class="notif-badge" id="notifBadge">3</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Notifications Panel -->
+    <div class="notif-panel" id="notifPanel" style="display:none">
+      <div class="notif-header">Notifications <span onclick="clearNotifications()" style="cursor:pointer;font-size:12px;float:right;color:var(--accent)">Tout lire</span></div>
+      <div class="notif-item unread">⚠ Conflit détecté: Salle A1 — Mardi 10h</div>
+      <div class="notif-item unread">✅ Séance planifiée: Analyse III — Jeudi 14h</div>
+      <div class="notif-item unread">📋 Pr. Benali a mis à jour son emploi du temps</div>
+    </div>
+
+    <!-- Views -->
+    <div id="view-dashboard" class="view active">
+      <div id="dashboard-content"></div>
+    </div>
+
+    <div id="view-emploi" class="view">
+      <div id="emploi-content"></div>
+    </div>
+
+    <div id="view-seances" class="view">
+      <div id="seances-content"></div>
+    </div>
+
+    <div id="view-salles" class="view">
+      <div id="salles-content"></div>
+    </div>
+
+    <div id="view-enseignants" class="view">
+      <div id="enseignants-content"></div>
+    </div>
+
+    <div id="view-matieres" class="view">
+      <div id="matieres-content"></div>
+    </div>
+
+    <div id="view-conflits" class="view">
+      <div id="conflits-content"></div>
+    </div>
+
+    <div id="view-rapports" class="view">
+      <div id="rapports-content"></div>
+    </div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
